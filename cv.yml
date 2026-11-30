@@ -363,8 +363,16 @@ teaching:
 
 # Reverse chronological.  `journal` is italicized and `citation` follows it
 # verbatim, which keeps the many different volume/issue/article-number
-# conventions readable.  `code` is web only.
+# conventions readable.  `code` is web only.  `ai_generated: true` flags a
+# paper written by an AI model; `aixiv` is its aiXiv id.
 papers:
+  - title: A formal proof of the Alexander-Hirschowitz theorem
+    ai_generated: true
+    aixiv: "261130.000005"
+    code:
+      - label: code
+        url: https://github.com/d-torrance/terracini-lean
+
   - title: Terracini loci of tangential varieties of Veroneseans
     status: submitted
     arxiv: 2610.27625

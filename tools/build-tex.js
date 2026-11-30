@@ -101,15 +101,19 @@ function papers(cv) {
     const arxiv = paper.arxiv
       ? link(`https://arxiv.org/abs/${paper.arxiv}`, `arXiv:${paper.arxiv}`)
       : null;
+    const aixiv = paper.aixiv
+      ? link(`https://aixiv.science/abs/aixiv.${paper.aixiv}`, `aiXiv:${paper.aixiv}`)
+      : null;
     const venue = paper.note
       ? tex(paper.note)
       : join([paper.status && tex(paper.status), paper.journal && it(paper.journal)], " ");
     const citation = join([venue, paper.citation && tex(paper.citation)], " ");
-    const body = join([title, arxiv, withAuthors(paper.coauthors), citation]);
+    const aiGenerated = paper.ai_generated ? "AI-generated" : null;
+    const body = join([title, arxiv, aixiv, withAuthors(paper.coauthors), aiGenerated, citation]);
     return {
       text: paper.note
         ? body
-        : body + finalPeriod(paper.status, paper.journal, paper.citation),
+        : body + finalPeriod(aiGenerated, paper.status, paper.journal, paper.citation),
     };
   });
 }

@@ -52,8 +52,11 @@ function citationHtml(paper) {
   if (paper.note) return paper.note;
   const head = [paper.status, paper.journal && `<em>${paper.journal}</em>`]
     .filter(Boolean).join(" ");
-  const full = [head, paper.citation].filter(Boolean).join(" ");
-  return full ? full + finalPeriod(paper.status, paper.journal, paper.citation) : "";
+  const full = [paper.ai_generated && "AI-generated",
+    [head, paper.citation].filter(Boolean).join(" ")].filter(Boolean).join(", ");
+  return full
+    ? full + finalPeriod(paper.ai_generated && "AI-generated", paper.status, paper.journal, paper.citation)
+    : "";
 }
 
 function buildPapers(papers) {
@@ -63,6 +66,7 @@ function buildPapers(papers) {
     // The website links the title to the published version when there is one.
     href: webUrl(paper.doi ? `https://doi.org/${paper.doi}` : paper.url),
     arxiv_url: paper.arxiv ? `https://arxiv.org/abs/${paper.arxiv}` : null,
+    aixiv_url: paper.aixiv ? `https://aixiv.science/abs/aixiv.${paper.aixiv}` : null,
     citation_html: citationHtml(paper),
     code: (paper.code || []).map((c) => ({ ...c, url: webUrl(c.url) })),
     coauthors: paper.coauthors || [],

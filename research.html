@@ -46,9 +46,13 @@ title: Research
     {%- if paper.citation_html %} {{ paper.citation_html }}{% endif %}
     {%- assign extras = paper.code | size -%}
     {%- if paper.arxiv_url %}{% assign extras = extras | plus: 1 %}{% endif -%}
+    {%- if paper.aixiv_url %}{% assign extras = extras | plus: 1 %}{% endif -%}
     {%- if extras > 0 %}
     (
     {%- if paper.arxiv_url %}<a href="{{ paper.arxiv_url }}">arXiv</a>
+      {%- if paper.aixiv_url or paper.code.size > 0 %}, {% endif %}
+    {%- endif %}
+    {%- if paper.aixiv_url %}<a href="{{ paper.aixiv_url }}">aiXiv</a>
       {%- if paper.code.size > 0 %}, {% endif %}
     {%- endif %}
     {%- for link in paper.code %}<a href="{{ link.url }}">{{ link.label }}</a>
