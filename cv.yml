@@ -789,6 +789,15 @@ travel:
     start: 2027-04-12
     end: 2027-04-16
 
+  - name: Macaulay2 Micro-Workshop
+    url: https://d-torrance.github.io/m2-micro-workshops-26-27/workshops/03-georgia-tech/
+    venue: Georgia Tech
+    city: Atlanta
+    region: GA
+    start: 2027-02-26
+    end: 2027-02-28
+    role: co-organizer
+
   - name: Macaulay2 at Auburn
     url: https://johndcobb.github.io/organizing/M2atAuburn/
     venue: Auburn University
