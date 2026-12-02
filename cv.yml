@@ -795,7 +795,7 @@ travel:
     city: Auburn
     region: AL
     start: 2027-02-22
-    end: 2027-02-26
+    end: 2027-02-25
 
   - name: "Macaulay2 Micro-Workshop: Refactoring the Macaulay2 Engine II"
     url: https://d-torrance.github.io/m2-micro-workshops-26-27/workshops/02-georgia-tech/
